@@ -49,7 +49,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;mi
 .logo{width:48px;height:48px;border-radius:15px;background:var(--grad);display:grid;place-items:center;
   flex:0 0 auto;box-shadow:0 6px 18px rgba(183,139,232,.4);transform:rotate(-6deg)}
 .logo svg{width:28px;height:28px;transform:rotate(6deg)}
-.brand h1{font-size:27px;font-weight:900;letter-spacing:.6px;white-space:nowrap;line-height:1.15;
+.brand h1{font-size:27px;font-weight:900;letter-spacing:.6px;white-space:nowrap;line-height:1.3;
   background:linear-gradient(120deg,#3E2A5E 0%,#7A3FA0 55%,#C2437F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
 .icon-btn{position:relative;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(14px);
@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
   margin-bottom:11px;flex:0 0 auto}
 .tab{min-width:0;border:0;background:transparent;border-radius:11px;padding:9px 4px;cursor:pointer;
   font-size:12.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:5px;
-  white-space:nowrap;transition:.2s}
+  white-space:nowrap;transition:background-color .18s,color .18s,box-shadow .18s}
 .tab svg{width:15px;height:15px;flex:0 0 auto}
 .tab:hover{color:var(--blue-deep)}
 .tab.active{background:linear-gradient(135deg,#7B45C0,#9A5BD0);color:#fff;box-shadow:0 6px 16px rgba(123,69,192,.38)}
@@ -114,7 +114,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
 .panel-title em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted)}
 .panel-title .dot{width:6px;height:6px;border-radius:50%;background:var(--grad);flex:0 0 auto}
 .panel-desc{font-size:11px;color:var(--muted);flex:0 0 auto}
-#catChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:stretch;min-height:0;flex:1 1 auto;grid-auto-rows:minmax(34px,1fr)}
+#catChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:stretch;min-height:0;flex:1 1 auto;grid-auto-rows:minmax(26px,1fr)}
 .chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;padding:7px 4px;
   font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;
   white-space:nowrap;overflow:hidden;transition:.18s;box-shadow:0 2px 8px rgba(154,111,208,.05)}
@@ -130,7 +130,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
 .seg button{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;
   padding:6px 5px;cursor:pointer;font-size:11.5px;font-weight:600;transition:.2s;line-height:1.3;white-space:nowrap}
 .seg button:hover{border-color:rgba(154,111,208,.4);color:var(--blue-deep)}
-.seg button.active{background:var(--grads);color:#fff;border-color:transparent}
+.seg button.active{background:var(--grads);color:#452A61;border-color:rgba(131,82,190,.32);box-shadow:0 2px 8px rgba(154,111,208,.16)}
 .tag-picks{display:flex;flex-wrap:wrap;gap:5px}
 .pick{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 9px;cursor:pointer;
   font-size:11.5px;color:var(--ink2);transition:.2s;user-select:none}
@@ -149,6 +149,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
 #onlineStyleSel{width:auto;padding:4px 7px;font-size:11px;border-radius:8px;height:26px}
 .set-tip{font-size:10.5px;color:var(--muted);white-space:nowrap}
 
+.result-card{position:relative}
+.result-card.can-scroll::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:26px;pointer-events:none;
+  border-radius:0 0 15px 15px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.94))}
 .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   margin:9px 0 8px;flex:0 0 auto}
 .result-head h2{font-size:14px;font-weight:800;display:flex;align-items:baseline;gap:5px;min-width:0}
@@ -161,21 +164,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
 .tool svg{width:13px;height:13px}
 
 /* 结果网格：固定在一屏内，不出现滚动条 */
-#resultArea{flex:1 1 auto;min-height:0;overflow:hidden;display:flex}
-#resultArea>.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));
-  grid-auto-rows:minmax(96px,150px);gap:9px;min-height:0;overflow:hidden;align-content:start;padding-top:2px}
+#resultArea{flex:1 1 auto;min-height:0;display:flex;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+#resultArea::-webkit-scrollbar{width:0;height:0;display:none}
+#resultArea>.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0;align-content:stretch;padding-top:2px}
 .nick{position:relative;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(154,111,208,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid var(--border);border-radius:15px;padding:10px;min-height:0;overflow:hidden;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;transition:.2s}
+  border:1px solid var(--border);border-radius:15px;padding:clamp(4px,1.1vh,10px);min-height:0;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.6vh,6px);text-align:center;transition:.2s}
 .nick::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(185,139,232,.1),rgba(242,166,199,.09));opacity:0;transition:.25s}
 .nick:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:rgba(154,111,208,.34)}
 .nick:hover::before{opacity:1}
 .nick::after{content:"";position:absolute;right:-30px;bottom:-36px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(185,139,232,.14),rgba(185,139,232,0) 70%);pointer-events:none}
 .nick-top{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;max-width:100%}
-.ava{width:58px;height:58px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;
+.ava{width:clamp(26px,5.2vh,56px);height:clamp(26px,5.2vh,56px);border-radius:50%;flex:0 0 auto;border:2px solid #fff;
   box-shadow:0 3px 10px rgba(154,111,208,.22);background:#F6F0FB;cursor:pointer;transition:.2s}
 .ava:hover{transform:scale(1.07) rotate(-4deg)}
-.nick .txt{font-size:18px;font-weight:800;letter-spacing:.2px;line-height:1.25;max-width:100%;
+.nick .txt{font-size:clamp(11px,2vh,17px);font-weight:800;letter-spacing:.2px;line-height:1.25;max-width:100%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nick .meta{font-size:10px;color:var(--muted);margin-top:2px;max-width:100%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -242,9 +247,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,.nick:focus-visibl
 .fmt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
 .fmt{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px 6px;cursor:pointer;text-align:center;transition:.2s}
 .fmt:hover{transform:translateY(-2px);border-color:rgba(154,111,208,.42)}
-.fmt.active{background:var(--grads);border-color:transparent;color:#fff}
+.fmt.active{background:var(--grads);border-color:rgba(131,82,190,.32);color:#452A61}
 .fmt .ic{font-size:22px;margin-bottom:4px}
-.fmt .t{font-size:11.5px;font-weight:700}
+.fmt .t{font-size:11.5px;font-weight:700;white-space:nowrap}
 .modal-box .btn{width:100%}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(76,61,94,.95);color:#fff;
   padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:80;opacity:0;pointer-events:none;
@@ -288,9 +293,9 @@ footer .heart{color:var(--oat)}
   .panel-title{display:flex;font-size:10.5px;gap:4px}
   .panel-desc{display:none}
   .panel-title em{display:none}
-  #catChips{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-  .chip{padding:5px 2px;font-size:10.5px;border-radius:8px;gap:3px}
-  .chip .em{font-size:11px}
+  #catChips{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;grid-auto-rows:minmax(25px,1fr)}
+  .chip{padding:4px 1px;font-size:10px;border-radius:8px;gap:2px}
+  .chip .em{font-size:10.5px}
   .gen-bar{gap:6px}
   .btn{padding:7px 10px;font-size:12px;border-radius:10px}
   .count-sel{font-size:10px;gap:4px}
@@ -302,13 +307,13 @@ footer .heart{color:var(--oat)}
   .input,.select{padding:6px 8px;font-size:12px;border-radius:9px}
   .seg button{padding:5px 4px;font-size:10.5px;border-radius:8px}
   .pick{padding:4px 7px;font-size:10.5px}
-  .settings{gap:6px;padding-bottom:6px;flex-wrap:nowrap;overflow:hidden}
+  .settings{gap:6px;padding-bottom:6px;flex-wrap:wrap;overflow:visible}
   .set-group{gap:4px;flex:0 0 auto}
-  .set-label{display:block;font-size:9px;letter-spacing:.2px}
+  .set-label{display:block;font-size:8.5px;letter-spacing:0}
   .set-tip{display:none}
   #onlineStyleSel{display:none}
   .mini-seg{padding:2px;border-radius:8px}
-  .mini-seg button{padding:3px 6px;font-size:10px;border-radius:6px}
+  .mini-seg button{padding:3px 5px;font-size:9.5px;border-radius:6px}
   .result-card{padding:8px 9px}
   .result-head{margin:6px 0 5px;gap:6px;flex-wrap:nowrap}
   .result-head h2{font-size:12px;white-space:nowrap}
@@ -319,7 +324,7 @@ footer .heart{color:var(--oat)}
   .tool svg{width:11px;height:11px}
   #copyAllBtn,#favAllBtn{font-size:0;padding:5px;gap:0}
   #copyAllBtn svg,#favAllBtn svg{width:13px;height:13px}
-  #resultArea>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(64px,92px);align-content:start}
+  #resultArea>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(66px,1fr);align-content:stretch;min-height:100%;padding-top:1px}
   .nick{padding:5px 3px;border-radius:10px;gap:3px}
   .nick-top{gap:3px}
   .ava{width:24px;height:24px;border-width:1.5px}
@@ -337,14 +342,40 @@ footer .heart{color:var(--oat)}
   footer .lic{display:none}
 }
 @media(max-height:700px) and (max-width:899px){
-  #resultArea{overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
-  #resultArea::-webkit-scrollbar{display:none}
-  #resultArea>.grid{min-height:100%;grid-auto-rows:minmax(64px,1fr)}
+  #resultArea>.grid{grid-auto-rows:minmax(56px,1fr)}
   .brand p{display:none}
-  .chip{padding:4px 2px;font-size:10px}
+  .wrap{padding:6px 8px 4px}
+  .logo{width:30px;height:30px;border-radius:9px}
+  .brand h1{font-size:16.5px}
+  .icon-btn{padding:5px 9px;font-size:11px}
+  .surname-card{padding:5px 8px}
+  .surname-logo{width:24px;height:24px;font-size:12px}
+  .surname-input{padding:5px 8px;font-size:12px}
+  .surname-btn{padding:5px 10px;font-size:11px}
+  .card{padding:7px 9px}
+  .tabs{margin-bottom:5px;padding:2px}
+  .tab{padding:5px 2px}
+  .panel.active{gap:4px}
+  #catChips{gap:3px;grid-auto-rows:minmax(21px,1fr)}
+  .chip{padding:2px 1px;font-size:9px;border-radius:7px}
+  .gen-bar{gap:5px}
+  .btn{padding:5px 9px;font-size:11.5px}
+  .settings{padding-bottom:4px}
+  .result-head{margin:4px 0 4px}
+  #resultArea>.grid{gap:4px}
   .ava{width:20px;height:20px}
   .nick .txt{font-size:10.5px}
   footer{display:none}
+}
+@media(max-width:380px){
+  .tab svg{display:none}
+  .tab{font-size:10px;padding:6px 1px;gap:0}
+  .modal-box{padding:18px 16px}
+  .fmt{padding:12px 3px}
+  .fmt .t{font-size:10.5px}
+}
+@media(max-height:640px) and (max-width:899px){
+  .result-card{position:relative}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -391,8 +422,8 @@ footer .heart{color:var(--oat)}
     </div>
 
     <div data-page-node-id="Jd4kyCZOVKmZX4Z3LngnWy" class="panel active" id="panel-cat">
-      <div data-page-node-id="tN8bfkvOqiV25WHevJF2K1" class="panel-title"><span data-page-node-id="aSCmYA7fyK9QguIrfOAjpO" class="dot"></span>风格分类<em>· 24 种小类，挑一个今天的心情</em></div>
-      <div data-page-node-id="w2uNxnkeKOlRtCNae767O4" class="panel-desc">24 种风格，每类都有精选词库，可多选 2 项融合出双风格网名</div>
+      <div data-page-node-id="tN8bfkvOqiV25WHevJF2K1" class="panel-title"><span data-page-node-id="aSCmYA7fyK9QguIrfOAjpO" class="dot"></span>风格分类<em>· 挑一个今天的心情</em></div>
+      <div data-page-node-id="w2uNxnkeKOlRtCNae767O4" class="panel-desc">24 种小类，每类都有精选词库，挑 1–2 个就能出名字</div>
       <div data-page-node-id="PeWC4UEwEDa4Mo8MMnEhhR" id="catChips"></div>
       <div data-page-node-id="srmcxPiiKMBvx5t1Hsy80y" class="hint" id="catHint" style="margin-top:10px">最多选 2 项，且每个大类只能选 1 项 · 选两个会融合出双风格网名</div>
       <div data-page-node-id="gSCdZcrYGENfH9VQ2ID4cP" class="gen-bar">
@@ -404,12 +435,11 @@ footer .heart{color:var(--oat)}
     </div>
 
     <div data-page-node-id="wAIzRG5LliSgGk2kCNNNZP" class="panel" id="panel-key">
-      <div data-page-node-id="rDrl5mHpmD3kbaPCBTL3W5" class="panel-title"><span data-page-node-id="0B1aZLEWNP0IEb6ymNBC5v" class="dot"></span>关键词<em>· 用你喜欢的字长出一个名字</em></div>
-      <div data-page-node-id="GJxUH2SBQRbs6DGAygHKWS" class="panel-desc">输入偏爱的字/词，我们围绕它来创作</div>
+      <div data-page-node-id="rDrl5mHpmD3kbaPCBTL3W5" class="panel-title"><span data-page-node-id="0B1aZLEWNP0IEb6ymNBC5v" class="dot"></span>关键词<em>· 一个字也能起名</em></div>
+      <div data-page-node-id="GJxUH2SBQRbs6DGAygHKWS" class="panel-desc">输入偏爱的字或词，围绕它长出名字（1–20 字，多词用空格分隔）</div>
       <div data-page-node-id="PVRBDDbmHiCbqOQrKPKMCM" class="field">
         <label data-page-node-id="A9xxT9ITZzu30ps4G8lhFd" class="label" for="keyInput">你的关键词</label>
         <input data-page-node-id="Ob3wLhmFqqTX3tkbs6HZMH" class="input" id="keyInput" type="text" maxlength="20" placeholder="例如：星河、月亮、小猫、初见……">
-        <div data-page-node-id="QaPTkWjTJ1EVIFgKW7Ei91" class="hint">支持 1–20 个字，多个词用空格分隔效果更佳</div>
       </div>
       <div data-page-node-id="UAtStA7uyxKAQMEuWGsYhF" class="field">
         <label data-page-node-id="Eisf6PHhVZhZHKihSVFYNM" class="label">风格倾向</label>
@@ -1233,6 +1263,14 @@ function renderResult(data){
         <button class="nbtn ${favs.includes(name)?'faved':''}" data-act="fav"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 000-7.8z"/></svg>${favs.includes(name)?'已收藏':'收藏'}</button>
       </div>
     </div>`).join('')+'</div>';
+  updateScrollHint();
+}
+function updateScrollHint(){
+  const area=$('#resultArea'); if(!area) return;
+  const card=area.closest('.result-card'); if(!card) return;
+  const hidden=area.scrollHeight-area.clientHeight;
+  const more=hidden>6&&(area.scrollTop+area.clientHeight<area.scrollHeight-6);
+  card.classList.toggle('can-scroll',more);
 }
 function subLine(name,meta){
   const k=baseKey(name);
@@ -1453,6 +1491,8 @@ $('#resultArea').addEventListener('click',e=>{
   copy(nick.dataset.name);
 });
 $('#resultArea').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('nick')){e.preventDefault();copy(e.target.dataset.name);}});
+$('#resultArea').addEventListener('scroll',updateScrollHint,{passive:true});
+addEventListener('resize',()=>{clearTimeout(window.__shT);window.__shT=setTimeout(updateScrollHint,120);});
 
 $('#openFav').addEventListener('click',()=>{refreshFav();$('#drawer').classList.add('show');$('#overlay').classList.add('show');});
 function closeDrawer(){$('#drawer').classList.remove('show');$('#overlay').classList.remove('show');}
